@@ -73,13 +73,23 @@ Ratio views were also cross-checked against independent hand calculations from t
 
 **2. TMS 29 (inflation accounting).** Applied from the annual statements ending 31.12.2023 (SPK decision 28.12.2023, no. 81/1820). From then on each period column is expressed in that period's end purchasing power. Consequences:
 - Naive year-to-date differencing overstates later-quarter flows. Example: BİM Q3 2024 derives to 190.3 bn TL from the dataset, while the officially reported quarterly revenue is 167.9 bn TL.
-- Period-over-period growth in this era is **nominal**, not real.
+- Period-over-period growth computed directly from the source columns is **nominal**, not real (see point 3 for the restatement that makes real growth possible).
 - Ratios inside one column (margins, liquidity, leverage, DuPont) are unaffected, which is why the analysis layer is built on them.
 
-**3. Basis breaks in the source data.** Cross-checking against published figures showed that some period columns sit on a different price basis than their neighbours:
-- **2022/12** carries restated comparatives (total assets jump about 2.6x versus 2022/9; derived Q4 2022 revenue is about 4x). Same pattern in all four companies.
-- **2025/12** (BİM, Migros, Şok): BİM's published FY2025 revenue is about 721 bn TL versus 849 bn TL in the dataset; Migros about 413 bn versus 486 bn (a factor of about 1.18 in both). BİM's published 9M 2025 revenue (512,767 mn TL) matches the dataset's 2025/9 exactly, so the 2025/9 column itself is sound, but derived Q3 and Q4 2025 are not.
-- These are recorded in `dw.known_data_issues`; the growth view labels every comparison `NOMINAL`, `NOMINAL_TMS29` or `BASE_BREAK`, and the Power BI measures carry the same flag.
+**3. Price basis of the source columns (resolved).** Cross-checking against the companies' own reports showed that each annual column in the source is not the figure first published for that year but the **comparative restated in the following report**:
+
+| Column | Price basis | Evidence |
+|---|---|---|
+| 2022/12 | December 2023 purchasing power | BİM's FY2023 report shows 2022 revenue of 279,252,910 thousand TL, identical to the dataset |
+| 2023/12 | December 2024 | BİM's FY2023 revenue as first published was 328,441,924 thousand TL; dataset 474,200 mn TL = 328,442 × 1.4438 (annual CPI to Dec 2024: 44.38%) |
+| 2024/12 | December 2025 | BİM reported FY2025 revenue of 721 bn TL, up 6% on 2024; 721 / 680.1 (dataset 2024) = 1.06 |
+| 2025/12 | latest interim report at extraction time (June 2026 for BİM, Migros and Şok; September 2026 for CarrefourSA) | Dataset / published FY2025: BİM 849.1 / 721, Migros 486.1 / 413, Şok 328.3 / 278.8 (factor 1.178); CarrefourSA 103.9 / 83.6 (factor 1.243) |
+
+This explains the earlier "basis breaks": the 2.6x jump at 2022/12 and the 1.18x gap at 2025/12 are restatement, not errors.
+
+- **HTML dashboard:** all 2022 to 2025 amounts are converted to December 2025 purchasing power (CPI factors for 2022 and 2023, published revenue for 2025), so these years are directly comparable and growth is shown in **real** terms. The results reproduce published figures: BİM FY2025 revenue 721 bn TL (+6.0% real), net profit 18.7 bn TL; Şok revenue 278.8 bn TL (+5.3%), net loss 1.93 bn TL; CarrefourSA net loss 6.54 bn TL. 2019 to 2021 predate inflation accounting and stay nominal; no growth is shown for 2022.
+- **SQL layer and Power BI:** keep the source columns as delivered and label every comparison `NOMINAL`, `NOMINAL_TMS29` or `BASE_BREAK` (`dw.known_data_issues`). Moving the restatement into the SQL layer is the next step.
+- Interim (quarterly) columns of 2025 sit on the same later basis, so derived Q3 and Q4 2025 remain unreliable.
 
 **Source verification status.** TMS 29 start date is confirmed from primary documents for BİM (auditor's report) and CarrefourSA (interim report). For Migros and Şok only secondary sources were found (news and a broker report); those two checks are marked `EXPLAINED` until confirmed against the KAP filing.
 
@@ -136,7 +146,7 @@ Every page carries the data-quality summary and the source and TMS 29 footnotes.
 
 ## Limitations and next steps
 
-- **Growth is nominal.** Real growth needs a CPI series (TCMB EVDS) to restate columns to a common price basis. This is the highest-value extension.
+- **Real growth lives only in the HTML dashboard.** The restatement to December 2025 purchasing power (Known data issues, point 3) is applied in the dashboard; the SQL views and Power BI still show nominal comparisons with flags. 2019 to 2021 cannot be restated from this source and stay nominal.
 - **Source reliability.** The dataset is not an official filing. Critical figures should be validated against KAP; the known basis breaks above show why.
 - **Annualised year-to-date.** Ratios that annualise partial-year flows ignore seasonality.
 - **Debt definition.** Financial debt is taken as reported in the source; it may include lease liabilities.
