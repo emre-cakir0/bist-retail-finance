@@ -50,7 +50,7 @@ def main() -> int:
             errors[t] = f"{type(e).__name__}: {e}"
             print(f"[HATA] {t}: {errors[t]}")
 
-    print("\n=== ÖZET (Claude'a gönderilecek) ===")
+    print("\n=== ÖZET ===")
     if "BIMAS" in results:
         b = results["BIMAS"]
         print(f"BIMAS boyut: {b.shape}")
