@@ -7,9 +7,9 @@ End-to-end financial data project on four Borsa Istanbul retailers: **BİM (BIMA
 
 Raw statements are pulled with Python, loaded into SQL Server, standardised into a star schema, turned into ratio views and stored procedures, validated by an automated data-quality suite (381 checks, 0 unexplained failures) and presented in a three-page Power BI report.
 
-![Executive summary](docs/img/dashboard_overview.png)
+![Sector summary](docs/img/dashboard_overview.png)
 
-<sub>HTML version of the dashboard ([docs/RetailFinance_Dashboard.html](docs/RetailFinance_Dashboard.html)): open it in a browser, no server needed. More views: [profitability](docs/img/dashboard_profitability.png) · [balance sheet and risk](docs/img/dashboard_balance_risk.png).</sub>
+<sub>HTML version of the dashboard ([docs/RetailFinance_Dashboard.html](docs/RetailFinance_Dashboard.html)): open it in a browser, no server needed. More views: [one company selected](docs/img/dashboard_company.png) · [phone layout](docs/img/dashboard_mobile.png). A view can be shared with URL parameters, e.g. `?sirket=MGROS&donem=2023`.</sub>
 
 The part I care most about is not the tooling but the data problems it surfaced: statements reported **cumulatively (year-to-date)** and the **TMS 29 inflation-accounting switch**, which changes what you can and cannot compare across periods. See [Known data issues](#known-data-issues-and-how-they-are-handled).
 
