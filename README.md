@@ -7,19 +7,21 @@ End-to-end financial data project on four Borsa Istanbul retailers: **BİM (BIMA
 
 Raw statements are pulled with Python, loaded into SQL Server, standardised into a star schema, turned into ratio views and stored procedures, validated by an automated data-quality suite (381 checks, 0 unexplained failures) and presented in a three-page Power BI report.
 
-**Sector summary**: four-company KPIs, margin comparison, EBITDA margin trend, company table and revenue share.
+**Power BI report**, three pages:
 
-![Sector summary](docs/img/dashboard_overview.png)
+**Sector summary**: KPI cards, margin comparison, EBITDA margin trend, highlights, company table and revenue share.
 
-**Company detail**: margin trend, ROE breakdown (DuPont), working-capital days and cash generation for the selected company.
+![Power BI: sector summary](docs/img/dashboard_overview.png)
 
-![Company detail](docs/img/dashboard_company.png)
+**Company detail**: margin trend, ROE breakdown (DuPont), working-capital days and cash generation for one company.
+
+![Power BI: company detail](docs/img/dashboard_company.png)
 
 **Liquidity and debt**: current ratio and net debt / EBITDA trends, leverage vs. ROE, liquidity table.
 
-![Liquidity and debt](docs/img/dashboard_liquidity.png)
+![Power BI: liquidity and debt](docs/img/dashboard_liquidity.png)
 
-<sub>HTML version of the dashboard ([docs/RetailFinance_Dashboard.html](docs/RetailFinance_Dashboard.html)): open it in a browser, no server needed. A view can be shared with URL parameters, e.g. `?sirket=MGROS&donem=2023#detay`.</sub>
+<sub>HTML version of the dashboard ([docs/RetailFinance_Dashboard.html](docs/RetailFinance_Dashboard.html)): open it in a browser, no server needed.</sub>
 
 The part I care most about is not the tooling but the data problems it surfaced: statements reported **cumulatively (year-to-date)** and the **TMS 29 inflation-accounting switch**, which changes what you can and cannot compare across periods. See [Known data issues](#known-data-issues-and-how-they-are-handled).
 
