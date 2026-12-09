@@ -21,7 +21,7 @@ Raw statements are pulled with Python, loaded into SQL Server, standardised into
 
 ![Power BI: liquidity and debt](docs/img/dashboard_liquidity.png)
 
-<sub>HTML version of the dashboard ([docs/RetailFinance_Dashboard.html](docs/RetailFinance_Dashboard.html)): open it in a browser, no server needed.</sub>
+<sub>HTML version of the dashboard ([open the live dashboard](https://emre-cakir0.github.io/bist-retail-finance/RetailFinance_Dashboard.html)); source file: `docs/RetailFinance_Dashboard.html`.</sub>
 
 The part I care most about is not the tooling but the data problems it surfaced: statements reported **cumulatively (year-to-date)** and the **TMS 29 inflation-accounting switch**, which changes what you can and cannot compare across periods. See [Known data issues](#known-data-issues-and-how-they-are-handled).
 
